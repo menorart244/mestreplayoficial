@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Registro</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  font-family: Arial;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  background: rgba(15, 23, 42, 0.9);
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #00f7ff;
+  width: 300px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #020617;
+  color: white;
+}
+
+button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  background: #00f7ff;
+  border: none;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>📝 Criar Conta</h2>
+
+  <form onsubmit="registrar(event)">
+    
+    <input type="text" id="cpf" placeholder="CPF" required>
+    <input type="text" id="usuario" placeholder="Usuário" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="senha" placeholder="Senha" required>
+
+    <button type="submit">Cadastrar</button>
+  </form>
+</div>
+
+<script>
+function registrar(e) {
+  e.preventDefault();
+
+  const cpf = document.getElementById("cpf").value;
+  const usuario = document.getElementById("usuario").value;
+  const email = document.getElementById("email").value;
+  const senha = document.getElementById("senha").value;
+
+  if (localStorage.getItem(cpf)) {
+    alert("CPF já cadastrado!");
+    return;
+  }
+
+  const user = {
+    cpf,
+    usuario,
+    email,
+    senha
+  };
+
+  localStorage.setItem(cpf, JSON.stringify(user));
+
+  // 🔥 melhoria leve (sem mudar nada visual)
+  localStorage.setItem("usuarioAtual", usuario);
+
+  alert("Conta criada com sucesso!");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Play - MestrePlay</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- 🔒 SEGURANÇA DE LOGIN -->
+<script>
+if (!localStorage.getItem("logado")) {
+  window.location.href = "login.html";
+}
+
+/* 🚪 LOGOUT */
+function logout() {
+  localStorage.removeItem("logado");
+  window.location.href = "login.html";
+}
+</script>
+
+<style>
+.news-container {
+  padding: 30px;
+}
+
+/* GRID (LADO A LADO) */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.news-card {
+  display: block;
+  background: #16161d;
+  padding: 15px;
+  border-radius: 15px;
+  border: 1px solid #222;
+  transition: 0.3s;
+  cursor: pointer;
+  text-decoration: none;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* HOVER COM GLOW AZUL */
+.news-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 0 20px #00eaff, 0 0 40px #00eaff33;
+}
+
+/* IMAGEM */
+.news-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: 0.4s;
+}
+
+/* ZOOM */
+.news-card:hover img {
+  transform: scale(1.05);
+}
+
+/* TEXTO */
+.news-content h3 {
+  margin-bottom: 5px;
+  transition: 0.3s;
+}
+
+.news-card:hover h3 {
+  color: #00eaff;
+}
+
+.news-content p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+/* BORDA NEON */
+.news-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  padding: 1px;
+  background: linear-gradient(45deg, transparent, #00eaff, transparent);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.news-card:hover::before {
+  opacity: 1;
+}
+
+/* RESPONSIVO */
+@media(max-width: 700px) {
+  .news-card img {
+    height: 180px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>
+<a href="index.html"
+   style="color:white; text-decoration:none; font-size:24px; transition:0.3s;"
+   onmouseover="this.style.textShadow='0 0 10px #00eaff, 0 0 20px #00eaff, 0 0 30px #00eaff'; this.style.transform='scale(1.05)';"
+   onmouseout="this.style.textShadow='none'; this.style.transform='scale(1)';">
+   MestrePlay
+</a>
+</h1>
+
+<nav>
+  <a href="index.html">Início</a>
+  <a href="play.html">Games</a>
+  <a href="news.html" class="ativo">Notícias</a>
+  <a href="futebol.html">Futebol</a>
+  <a href="kids.html">Kids</a>
+
+  <a href="#" onclick="logout()">Sair</a>
+</nav>
+</header>
+
+<section class="news-container">
+
+<div class="cards-grid">
+
+<!-- CARD 1 -->
+<a href="https://www.youtube.com/@CNNBrasil" target="_blank" class="news-card">
+  <img src="https://yt3.ggpht.com/TUNo33rJfSv06L2UyQWsOPUMJglHptsHR2mFZOshcXL45xRJ1YgpRZWpb76IChbSBwyG1TBUvA=s176-c-k-c0x00ffffff-no-rj-mo">
+  <div class="news-content">
+    <h3>CNN Brasil</h3>
+    <p>Notícias em tempo real, política e economia.</p>
+  </div>
+</a>
+
+<!-- CARD 2 -->
+<a href="https://www.youtube.com/results?search_query=bbc+news" target="_blank" class="news-card">
+  <img src="https://yt3.ggpht.com/v4JamQ9B-PUiJHjmZQs9UwTaoLQW8vijJMMpV5QvA2wHQ6iwWM8Q1s6O4jgTl0dtDigVWAi7SA=s176-c-k-c0x00ffffff-no-rj-mo">
+  <div class="news-content">
+<h3>BBC News</h3>
+<p>Notícias internacionais confiáveis, com cobertura em tempo real sobre política, economia e acontecimentos globais.</p>
+  </div>
+</a>
+
+<!-- CARD 3 -->
+<a href="AO VIVO
+Jornal da Record" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/ytc/AIdro_lZSBe-F6h4vO6waBs_Kp3wWEjJUopxgW2NfI1a4JnOWmU=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Jornal da Record</h3>
+<p>Noticiário brasileiro com cobertura em tempo real de política, economia, segurança e os principais acontecimentos do Brasil e do mundo.</p>
+  </div>
+</a>
+
+<!-- EXTRA -->
+<a href="https://www.youtube.com/@SBTNews" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/3_uPF3ufjORBgR9Ii_4XoSw92CeIWI2FabiuH-kXT321ykNrWC0bmpdsmm7bdzlynDiX3Qx2ZQ=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>SBT News</h3>
+<p>Portal de notícias com cobertura atualizada do Brasil e do mundo, trazendo informações sobre política, economia e acontecimentos importantes.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/@g1globo" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/W_ueuVy5wtm95IPyPHayt6Q1N5Gw6jFehbRd-dKa52hO5ElWTUK5K9pA_LxqBDNLzWNDlKRIgUk=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>g1</h3>
+<p>Portal de notícias com informações confiáveis, reportagens atualizadas e cobertura completa dos principais acontecimentos do Brasil e do mundo.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/@globonews" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/EPbkNb6s7LnU4mE0ZH4C4-hEt-XcxnTC5DzWhxh7EVFwseSMWC2p6E88xBlOoQXzD-5exgYAcQ=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>globonews</h3>
+<p>Canal de notícias 24 horas com cobertura em tempo real do Brasil e do mundo.</p>
+  </div>
+</a>
+<a href="https://www.youtube.com/@CNNBrasil" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/HCLS0suaZ1ZqXvIzGsxElF0RKkonHsd7LqMsgJOoJhtHcrj2sS61NYSciv7okzmIQ5Fj9gRyZA=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Record News</h3>
+<p>Canal de notícias 24 horas com cobertura ao vivo do Brasil e do mundo, trazendo política, economia e atualidades.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/@uol" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/ukOUdTx4uhpLFu-xVSb2XIxRW22eljzVyEG-4X010tgxuQR9I8LvA1bzO-s6NlOUj6Z9FRPHWs8=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>UOL</h3>
+<p>Portal de notícias com cobertura em tempo real do Brasil e do mundo, incluindo política, economia, esportes e entretenimento.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/@jovempannews" target="_blank" class="news-card">
+  <img src="https://yt3.ggpht.com/fRuvPrC5D9emieTrfQuOjbvM3ymadn2myvbgKnu8YYhuUe3ZRqxqbq3DLVK20ebx8HZNbxXpCds=s176-c-k-c0x00ffffff-no-rj-mo">
+  <div class="news-content">
+<h3>Jovem Pan News</h3>
+<p>Canal de notícias 24 horas com cobertura ao vivo de política, economia, esportes e atualidades do Brasil e do mundo.</p>
+  </div>
+</a>
+
+
+
+
+
+
+</div>
+
+</section>
+
+<div id="toast"></div>
+
+<footer class="footer">
+  <p>
+    © 2026 <strong>MestrePlay</strong> - Todos os direitos reservados  
+  </p>
+</footer>
+
+</body>
+</html>

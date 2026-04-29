@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futebol - MestrePlay</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- 🔒 PROTEÇÃO DE LOGIN (SEGURANÇA) -->
+<script>
+if (!localStorage.getItem("logado")) {
+  window.location.href = "login.html";
+}
+
+/* 🚪 LOGOUT */
+function logout() {
+  localStorage.removeItem("logado");
+  window.location.href = "login.html";
+}
+</script>
+
+<style>
+.news-container {
+  padding: 30px;
+}
+
+/* GRID LADO A LADO */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.news-card {
+  display: block;
+  background: #16161d;
+  padding: 15px;
+  border-radius: 15px;
+  border: 1px solid #222;
+  transition: 0.3s;
+  cursor: pointer;
+  text-decoration: none;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* GLOW AZUL */
+.news-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 0 20px #00eaff, 0 0 40px #00eaff33;
+}
+
+/* IMAGEM */
+.news-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: 0.4s;
+}
+
+/* ZOOM */
+.news-card:hover img {
+  transform: scale(1.05);
+}
+
+/* TEXTO */
+.news-content h3 {
+  margin-bottom: 5px;
+  transition: 0.3s;
+}
+
+.news-card:hover h3 {
+  color: #00eaff;
+}
+
+.news-content p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+/* BORDA NEON */
+.news-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  padding: 1px;
+  background: linear-gradient(45deg, transparent, #00eaff, transparent);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.news-card:hover::before {
+  opacity: 1;
+}
+
+/* RESPONSIVO */
+@media(max-width: 700px) {
+  .news-card img {
+    height: 180px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>
+<a href="index.html"
+   style="color:white; text-decoration:none; font-size:24px; transition:0.3s;"
+   onmouseover="this.style.textShadow='0 0 10px #00eaff, 0 0 20px #00eaff, 0 0 30px #00eaff'; this.style.transform='scale(1.05)';"
+   onmouseout="this.style.textShadow='none'; this.style.transform='scale(1)';">
+   MestrePlay
+</a>
+</h1>
+
+<nav>
+  <a href="index.html">Início</a>
+  <a href="play.html">Games</a>
+  <a href="news.html">Notícias</a>
+  <a href="futebol.html" class="ativo">Futebol</a>
+  <a href="kids.html">Kids</a>
+
+  <a href="#" onclick="logout()">Sair</a>
+</nav>
+
+</header>
+
+<section class="news-container">
+
+<div class="cards-grid">
+
+<!-- CARD -->
+<a href="https://www.youtube.com/@CazeTV" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/6ZtRoT9LpJKkC9lne_BySbrnGfomGIf-_rfNsU5fHft8nYx8gCJiY9W2TH55Kc28K0VJovkAiw=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+    <h3>CazéTV</h3>
+    <p>Futebol ao vivo, transmissões e entretenimento esportivo.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/@TNTSportsBR" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/WwPYwu_3rRCdTGUoF5z_yrovh7RYpryhEudnU3-tly_u4FiU2iUWHQdYq0OaUKKeiNnh8KeD8w=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>TNT Sports Brasi</h3>
+<p>Transmissões ao vivo, análises e cobertura completa de futebol e outros esportes, com conteúdos exclusivos e entretenimento esportivo.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/@CazeTV" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/dc3tNE8gU99pZ_5gPcl_7U-hKf_Zzguxa4wTSexNKVNAWxli7hblw2BsrdHWASnjXRWciqecfTk=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>ge tv</h3>
+<p>Cobertura completa do futebol brasileiro com notícias, análises, bastidores e conteúdos exclusivos do esporte.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/@FLAZOEIRO" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/ytc/AIdro_lDWcjkl5CRXbZr7C0UX0_LMnvHWP-vcbKvJ-8H_0Or01Y=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>FLAZOEIRO</h3>
+<p>Conteúdo diário com transmissões ao vivo, análises e notícias de última hora sobre o Flamengo, incluindo bastidores e atualizações do clube.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/@CazeTV" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/Y5BBefm2JKVjSPfvGUtd_44Iu6hnimpMFQq0eWx9dCJl1fFmgPoscoK58ZWnW2Hqyw32Qk-XXg=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Os Donos da Bola</h3>
+<p>Programa esportivo com debates, análises e opiniões sobre o futebol brasileiro, trazendo cobertura diária e comentários dos principais acontecimentos do esporte.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/@Bandsportsoficial" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/uLK0M-UOkknC-rIdu_fGsrMHhGeRT2zOnx_xGpfHY0dJcOGXZbBO0Rofil8-SH6I58_7m2y4jg=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Bandsports</h3>
+<p>Canal esportivo com transmissões ao vivo, debates e análises sobre futebol e outros esportes, trazendo cobertura diária de competições nacionais e internacionais.</p>
+  </div>
+</a>
+<a href="https://www.youtube.com/@UOLEsporte" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/WnRMVUq4sj-Q1bAp8yz9y7WqUzqcbSZYQMkeMlHF1Kdv0fa39fw1zf3ylt1cil-ntjuL-s21TA=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>UOL Esporte</h3>
+<p>Portal esportivo com cobertura completa do futebol e outros esportes, trazendo notícias em tempo real, análises, vídeos e transmissões especiais.</p>
+  </div>
+</a>
+<a href="https://www.youtube.com/@jovempanesportes" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/C2Wal36K-z-SL4N1YtNsGHcEJ6xTBZTxJDcwl8fAjn8bWBxpojKTvzUB-PxvDw8yjyEIrm_U=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Jovem Pan Esportes</h3>
+<p>Canal esportivo com coberturas ao vivo, debates e análises sobre futebol e outros esportes, trazendo notícias e comentários dos principais acontecimentos do cenário esportivo.</p>
+  </div>
+</a>
+<a href="https://www.youtube.com/@R7Esporte" target="_blank" class="news-card">
+  <img src="https://yt3.ggpht.com/cSPw0NO9mPxSFcvN24a2GHUNT2VZ8VU-fhSYtVQC77ekqE4oBKnUNMsfY2LjLdqcKxPjHrkf=s176-c-k-c0x00ffffff-no-rj-mo">
+  <div class="news-content">
+<h3>R7 Esportes</h3>
+<p>Canal esportivo com cobertura completa de futebol e outros esportes, trazendo notícias em tempo real, análises, debates e transmissões de grandes competições.</p>
+  </div>
+</a>
+
+
+
+
+</div>
+
+</section>
+
+<div id="toast"></div>
+
+<footer class="footer">
+  <p>
+    © 2026 <strong>MestrePlay</strong> - Todos os direitos reservados  
+  </p>
+</footer>
+
+</body>
+</html>

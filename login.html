@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Login Gamer</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  font-family: Arial, sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  background: rgba(15, 23, 42, 0.9);
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #00f7ff;
+  width: 300px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #00f7ff;
+  text-shadow: 0 0 10px #00f7ff;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  background: #020617;
+  color: white;
+  border: none;
+}
+
+button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  background: #00f7ff;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: #00f7ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>🎮 Login</h2>
+
+  <form onsubmit="login(event)">
+    
+    <input type="text" id="cpf" placeholder="CPF" required>
+    <input type="password" id="senha" placeholder="Senha" required>
+
+    <button type="submit">Entrar</button>
+  </form>
+
+  <p>Não tem conta? <a href="registro.html">Cadastre-se</a></p>
+</div>
+
+<script>
+function login(e) {
+  e.preventDefault();
+
+  const cpf = document.getElementById("cpf").value;
+  const senha = document.getElementById("senha").value;
+
+  const user = JSON.parse(localStorage.getItem(cpf));
+
+  if (!user) {
+    alert("Usuário não encontrado");
+    return;
+  }
+
+  if (user.senha !== senha) {
+    alert("Senha incorreta");
+    return;
+  }
+
+  // 🔐 sessão única (melhorado sem mudar estrutura)
+  localStorage.setItem("logado", cpf);
+
+  // opcional: guardar nome do usuário também
+  localStorage.setItem("usuarioAtual", user.usuario);
+
+  alert("Login realizado com sucesso!");
+
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

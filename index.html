@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MestrePlay</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- 🔒 PROTEÇÃO DE LOGIN -->
+<script>
+if (!localStorage.getItem("logado")) {
+  window.location.href = "login.html";
+}
+</script>
+
+<style>
+
+/* ODDS */
+.odd {
+  cursor: pointer;
+  padding: 6px 12px;
+  background: #1a1d26;
+  color: #fff;
+  border-radius: 6px;
+  transition: 0.2s;
+  font-weight: bold;
+  animation: pulse 2s infinite;
+}
+
+.odd:hover {
+  background: #00ff88;
+  color: #000;
+  transform: scale(1.1);
+}
+
+.odd.active {
+  background: #00ff88;
+  color: #000;
+}
+
+/* PULSE */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0px transparent; }
+  50% { box-shadow: 0 0 10px #00ff88; }
+  100% { box-shadow: 0 0 0px transparent; }
+}
+
+/* TOAST */
+#toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #00ff88;
+  color: #000;
+  padding: 12px 20px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: 0.4s;
+  font-weight: bold;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+</style>
+
+<script>
+
+let intervaloOdds;
+
+/* 💰 SALDO */
+let saldo = localStorage.getItem("saldo");
+
+if (!saldo) {
+  saldo = 20000;
+  localStorage.setItem("saldo", saldo);
+} else {
+  saldo = parseInt(saldo);
+}
+
+function atualizarSaldo() {
+  const el = document.getElementById("saldo");
+  if (el) el.innerText = "Saldo: R$ " + saldo.toFixed(2);
+}
+
+function gerarOdd() {
+  return (1.5 + Math.random()).toFixed(2);
+}
+
+function atualizarOdds() {
+  document.querySelectorAll(".odd").forEach(el => {
+    el.innerText = gerarOdd();
+  });
+}
+
+function selecionarOdd(el, time) {
+  document.querySelectorAll(".odd").forEach(o => o.classList.remove("active"));
+  el.classList.add("active");
+  localStorage.setItem("preSelecao", time);
+  mostrarToast("Selecionado: " + time);
+}
+
+function mostrarToast(msg) {
+  let toast = document.getElementById("toast");
+  toast.innerText = msg;
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2000);
+}
+
+function irApostas(time) {
+  localStorage.setItem("preSelecao", time);
+  window.location.href = "apostas.html";
+}
+
+function ativarCards() {
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => {
+      const time = card.querySelector("button").getAttribute("onclick").match(/'(.*?)'/)[1];
+      irApostas(time);
+    });
+  });
+}
+
+function somHover() {
+  const audio = new Audio("https://www.soundjay.com/buttons/sounds/button-16.mp3");
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("mouseenter", () => {
+      audio.currentTime = 0;
+      audio.play();
+    });
+  });
+}
+
+function animarSaldo() {
+  let valor = 0;
+  const alvo = saldo;
+  const el = document.getElementById("saldo");
+
+  let intervalo = setInterval(() => {
+    valor += Math.ceil(alvo / 30);
+    if (valor >= alvo) {
+      valor = alvo;
+      clearInterval(intervalo);
+    }
+    el.innerText = "Saldo: R$ " + valor.toFixed(2);
+  }, 30);
+}
+
+function iniciarOdds() {
+  atualizarOdds();
+  intervaloOdds = setInterval(atualizarOdds, 4000);
+}
+
+/* 🚪 LOGOUT */
+function logout() {
+  localStorage.removeItem("logado");
+  window.location.href = "login.html";
+}
+
+window.onload = function () {
+  iniciarOdds();
+  animarSaldo();
+  ativarCards();
+  somHover();
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<a href="index.html" class="logo">MestrePlay</a>
+
+<nav>
+  <a href="index.html" class="ativo">Início</a>
+  <a href="jogos.html">Jogos</a>
+  <a href="apostas.html">Apostas</a>
+  <a href="noticias.html">Notícias</a>
+  <a href="minigames.html">Mini Games</a>
+  <a href="youtube.html">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg"
+         style="height:16px; vertical-align:middle;">
+  </a>
+
+  <!-- 🚪 LOGOUT -->
+  <a href="#" onclick="logout()">Sair</a>
+
+</nav>
+</header>
+
+<section class="banner">
+  <h2>Apostas em Games + Notícias</h2>
+  <p>CS2, Valorant e muito mais!</p>
+
+  <p id="saldo">Saldo: R$ 20000</p>
+</section>
+
+<section class="container">
+
+<h2>🔥 Jogos em Destaque</h2>
+
+<div class="cards">
+
+  <div class="card">
+    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg">
+    <h3>CS2</h3>
+    <p>FURIA vs NAVI</p>
+    <button onclick="irApostas('FURIA')">Apostar</button>
+  </div>
+
+  <div class="card">
+    <img src="https://i.pinimg.com/1200x/e2/85/b2/e285b26b018da31c9be91c913e02684e.jpg">
+    <h3>Valorant</h3>
+    <p>LOUD vs SEN</p>
+    <button onclick="irApostas('LOUD')">Apostar</button>
+  </div>
+  <div class="card">
+    <img src="https://i.pinimg.com/1200x/22/a8/5f/22a85fc63e0d74c3d7423e2cac64032f.jpg">
+    <h3>League of Legends</h3>
+    <p>INTZ vs KaBuM!</p>
+    <button onclick="irApostas('LOUD')">Apostar</button>
+  </div>
+
+  <div class="card">
+    <img src="https://i.pinimg.com/736x/0b/be/7b/0bbe7b0b3a1f92e1a748e187780a90cd.jpg">
+    <h3>Fortnite</h3>
+    <p>Bugha vs Clix</p>
+    <button onclick="irApostas('LOUD')">Apostar</button>
+  </div>
+  <div class="card">
+    <img src="https://i.pinimg.com/736x/e1/a9/1e/e1a91e5974ae2bf3503d984f39d3ad21.jpg">
+    <h3>Free Fire</h3>
+    <p>LOUD vs FLUXO</p>
+    <button onclick="irApostas('LOUD')">Apostar</button>
+  </div>
+  <div class="card">
+    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg">
+    <h3>Pubg</h3>
+    <p>Alpha7 Esports vs INFLUENCE RAGE</p>
+    <button onclick="irApostas('LOUD')">Apostar</button>
+  </div>
+    <div class="card">
+    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/header.jpg">
+    <h3>Apex Legends</h3>
+    <p>TSM vs NRG</p>
+    <button onclick="irApostas('LOUD')">Apostar</button>
+  </div>
+  <div class="card">
+    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1962663/header.jpg">
+    <h3>Call of Duty: Warzone</h3>
+    <p>Aydan vs Biffle</p>
+    <button onclick="irApostas('LOUD')">Apostar</button>
+  </div>
+
+</section>
+
+<div id="toast"></div>
+
+<footer class="footer">
+  <p>© 2026 <strong>MestrePlay</strong> - Todos os direitos reservados</p>
+</footer>
+
+</body>
+</html>

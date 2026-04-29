@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games - MestrePlay</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- 🔒 PROTEÇÃO DE LOGIN -->
+<script>
+if (!localStorage.getItem("logado")) {
+  window.location.href = "login.html";
+}
+
+/* 🚪 LOGOUT */
+function logout() {
+  localStorage.removeItem("logado");
+  window.location.href = "login.html";
+}
+</script>
+
+<style>
+.news-container {
+  padding: 30px;
+}
+
+/* GRID LADO A LADO */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.game-card-grid {
+  display: block;
+  background: #16161d;
+  padding: 15px;
+  border-radius: 15px;
+  border: 1px solid #222;
+  transition: 0.3s;
+  text-decoration: none;
+  color: white;
+}
+
+/* GLOW AZUL */
+.game-card-grid:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 20px #00eaff, 0 0 40px #00eaff33;
+}
+
+/* IMAGEM */
+.game-card-grid img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: 0.4s;
+}
+
+/* ZOOM */
+.game-card-grid:hover img {
+  transform: scale(1.05);
+}
+
+.news-content h3 {
+  margin-bottom: 5px;
+}
+
+.news-content p {
+  color: #ccc;
+  font-size: 14px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>
+<a href="index.html"
+   style="color:white; text-decoration:none; font-size:24px; transition:0.3s;"
+   onmouseover="this.style.textShadow='0 0 10px #00eaff, 0 0 20px #00eaff, 0 0 30px #00eaff'; this.style.transform='scale(1.05)';"
+   onmouseout="this.style.textShadow='none'; this.style.transform='scale(1)';">
+   MestrePlay
+</a>
+</h1>
+
+<nav>
+  <a href="index.html">Início</a>
+  <a href="play.html" class="ativo">Games</a>
+  <a href="news.html">Notícias</a>
+  <a href="futebol.html">Futebol</a>
+  <a href="kids.html">Kids</a>
+
+  <a href="#" onclick="logout()">Sair</a>
+</nav>
+</header>
+
+<div id="toast"></div>
+
+<section class="news-container">
+
+<div class="cards-grid">
+
+<!-- ALANZOKA -->
+<a href="https://www.youtube.com/@Alanzoka" target="_blank" class="game-card-grid">
+  <img src="https://yt3.googleusercontent.com/AamnL9U7pxpc4R-fPX6XPuz-3J0IGzXoxJsTNYIuNvN1K0_cd-peP2g_xk4oWnmhdVaYxXl0=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Alanzoka</h3>
+<p>Um dos maiores gamers do Brasil, conhecido por jogar diversos tipos de jogos com muito humor, carisma e entretenimento.</p>
+  </div>
+</a>
+
+<!-- EDUUU -->
+<a href="https://www.youtube.com/@GamesEduUu" target="_blank" class="game-card-grid">
+  <img src="https://yt3.googleusercontent.com/ytc/AIdro_mnYfCHCK6zQ1uEVX2IE3tep9N0tf60LuocEFHShXvajTU=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+    <h3>Games EduUu</h3>
+    <p>Referência no mundo gamer, trazendo conteúdo divertido e de alta qualidade.</p>
+  </div>
+</a>
+
+<!-- CORINGA -->
+<a href="https://www.youtube.com/@LOUDCoringa" target="_blank" class="game-card-grid">
+  <img src="https://yt3.ggpht.com/D1dCk333Y-srG1pO1p0hE1mEtN1-95TRqn1h9-MltSUt9ZaY7gjdDmM_smbwoVZ4PY-6BuK1Khk=s176-c-k-c0x00ffffff-no-rj-mo">
+  <div class="news-content">
+    <h3>LOUD Coringa</h3>
+    <p>YouTuber brasileiro focado em Free Fire, conhecido por lives diárias cheias de humor e interação.</p>
+  </div>
+</a>
+
+<!-- EXTRA 1 -->
+<a href="https://www.youtube.com/@Jazzghost" target="_blank" class="game-card-grid">
+  <img src="https://yt3.googleusercontent.com/sAvs5V1ICTt3pLRi2tfuIV3OyIeR_rCi6TZyBAjxF0KyQV86QD_xaY3MEcBCZurIOwI4ewKeets=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Jazzghost</h3>
+<p>Criador de conteúdo conhecido por Minecraft e uma variedade de jogos, trazendo séries divertidas, desafios e muito carisma para o público.</p>
+  </div>
+</a>
+
+<!-- EXTRA 2 -->
+<a href="https://www.youtube.com/@geleia0" target="_blank" class="game-card-grid">
+  <img src="https://yt3.googleusercontent.com/_KDv7Ng99KbSVreamLsRA8el1GAeu4mJW1G13wjvjhqR9tozcKXPuu7OyZQ1LUn3bOJ4ViD5SQ=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Geleia</h3>
+<p>Criador de conteúdo focado em Minecraft, com gameplay divertida e muita interação com os fãs.</p>
+  </div>
+</a>
+
+<!-- EXTRA 3 -->
+<a href="https://www.youtube.com/@AD0LFzZ" target="_blank" class="game-card-grid">
+  <img src="https://yt3.googleusercontent.com/ytc/AIdro_l5eT4ueYEjxloYUcpuXconzXnUjGwZ60Qofc9FiYyoIKA=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>AD0LFzZ</h3>
+<p>Criador de conteúdo focado em EA Sports FC (FIFA), trazendo gameplay competitivo, dicas e muito entretenimento para os fãs de futebol virtual.</p>
+  </div>
+</a>
+
+<!-- EXTRA 3 -->
+<a href="https://www.youtube.com/@RDGameplay" target="_blank" class="game-card-grid">
+  <img src="https://yt3.googleusercontent.com/grwxC5YKVDHfgMV3gKe5O6MRTN0o86i2-1PDLLlSTInOqDMOASSIj-uuiz7MTD_LM_faElLXf_A=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>RD Gameplay</h3>
+<p>Criador de conteúdo focado em FiveM (GTA Roleplay), trazendo histórias envolventes, roleplays imersivos e muito entretenimento para a comunidade.</p>
+  </div>
+</a>
+
+<!-- EXTRA 3 -->
+<a href="https://www.youtube.com/@CellbitVODS/featured" target="_blank" class="game-card-grid">
+  <img src="https://yt3.googleusercontent.com/yrKcDwGYgA1USuKOlex-FlUWnHCB7sJ9oum8V0vftnK-OLgu2QXV-PONbJTq-dizi1bFPAyrNNI=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Cellbit VODS</h3>
+<p>Canal focado em jogos diversos, reunindo momentos das lives com gameplay variada, histórias envolventes e muito entretenimento.</p>
+  </div>
+</a>
+
+
+
+<!-- EXTRA 3 -->
+<a href="https://www.youtube.com/@bisteconeee" target="_blank" class="game-card-grid">
+  <img src="https://yt3.googleusercontent.com/mQ0LtcurhiPYmWHs-HC4B8f2YCm4iY8XTaRtv51gJFPeEq9GGiSAfICUAovOnf2fB81DMuCkuFY=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Bistecone</h3>
+<p>Canal com vídeos de jogos diversos, trazendo gameplay descontraída, momentos engraçados e muito entretenimento.</p>
+  </div>
+</a>
+
+
+
+
+
+</div>
+
+</section>
+
+<footer class="footer">
+  <p>
+    © 2026 <strong>MestrePlay</strong> - Todos os direitos reservados  
+  </p>
+</footer>
+
+</body>
+</html>

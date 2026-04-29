@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notícias - MestrePlay</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- 🔒 PROTEÇÃO DE LOGIN -->
+<script>
+if (!localStorage.getItem("logado")) {
+  window.location.href = "login.html";
+}
+
+/* 🚪 LOGOUT */
+function logout() {
+  localStorage.removeItem("logado");
+  window.location.href = "login.html";
+}
+</script>
+
+<style>
+.news-container {
+  padding: 30px;
+}
+
+/* CARD */
+.news-card {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: #16161d;
+  margin-bottom: 20px;
+  padding: 15px;
+  border-radius: 15px;
+  border: 1px solid #222;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px #00ff88;
+}
+
+/* IMAGEM */
+.news-card img {
+  width: 180px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: 0.4s;
+}
+
+/* ZOOM */
+.news-card:hover img {
+  transform: scale(1.1);
+}
+
+/* TEXTO */
+.news-content h3 {
+  margin-bottom: 5px;
+}
+
+.news-content p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+/* DATA */
+.news-date {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 5px;
+}
+
+/* BADGES */
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.urgente {
+  background: red;
+  color: white;
+}
+
+.live {
+  background: #ff0000;
+  animation: piscar 1s infinite;
+  color: white;
+}
+
+@keyframes piscar {
+  0% {opacity:1;}
+  50% {opacity:0.3;}
+  100% {opacity:1;}
+}
+
+/* RESPONSIVO */
+@media(max-width: 700px) {
+  .news-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .news-card img {
+    width: 100%;
+    height: 180px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h1><a href="index.html" class="logo">MestrePlay</a></h1>
+
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="jogos.html">Jogos</a>
+    <a href="apostas.html">Apostas</a>
+    <a href="noticias.html" class="ativo">Notícias</a>
+    <a href="minigames.html">Mini Games</a>
+
+    <a href="youtube.html">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" style="height:16px; vertical-align:middle;">
+    </a>
+
+    <!-- 🚪 BOTÃO SAIR -->
+    <a href="#" onclick="logout()">Sair</a>
+  </nav>
+</header>
+
+<section class="banner">
+  <h2>📰 Notícias de Games</h2>
+  <p>Atualizações em tempo real</p>
+</section>
+
+<section class="news-container">
+
+<div class="news-card">
+<div class="badge urgente">URGENTE</div>
+<img src="https://i.pinimg.com/236x/f0/4d/49/f04d4951c4c473d88b3cb0123074baa6.jpg">
+<div class="news-content">
+<div class="news-date">25 Abril 2026</div>
+<h3>🚗 GTA 6 data prevista de lançamento para 19/11/2026.</h3>
+<p>📅 GTA 6 → 19/11/2026 (data atual mais confirmada)</p>
+</div>
+</div>
+
+<div class="news-card">
+<div class="badge live">AO VIVO</div>
+<img src="https://imgs.search.brave.com/hNmhV4P0tnoYSCwzQCokJglby2MTHO7pnfwXZvSY6V0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/ODFBemtWaXhoSEwu/cG5n">
+<div class="news-content">
+<div class="news-date">24 Abril 2026</div>
+<h3>🎮 Free fire um dos jogos mais jogados do mundo</h3>
+<p>Garena Free Fire segue entre os jogos battle royale mais populares do mundo e continua recebendo atualizações constantes em 2026..</p>
+</div>
+</div>
+
+<div class="news-card">
+<img src="https://i.pinimg.com/736x/52/d4/ad/52d4ad621bc4e5449cf54efe2f4c56bc.jpg">
+<div class="news-content">
+<div class="news-date">23 Abril 2026</div>
+<h3>🤖 Pragmata reaparece</h3>
+<p>Capcom volta a mostrar o jogo e promete novidades nos próximos meses.</p>
+</div>
+</div>
+
+<div class="news-card">
+<img src="https://imgs.search.brave.com/oEOmhMaICkLII1QuwfTXcb6blCaSP8Z_OFURV7oyVXc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXZlLmNv/bS93cC93cDE1NTk2/MzE1LmpwZw">
+<div class="news-content">
+<div class="news-date">23 abril 2026</div>
+<h3>👉 EA SPORTS FC™ 26</h3>
+<p>O EA SPORTS FC™ 26 está em promoção na Steam, com descontos que podem chegar a cerca de 60% a 75% dependendo da edição.</p>
+</div>
+</div>
+
+<div class="news-card">
+<img src="https://i.pinimg.com/736x/42/73/76/427376647d8e045fbc313c6928ca63d1.jpg">
+<div class="news-content">
+<div class="news-date">22 Abril 2026</div>
+<h3>🏎️ Forza Horizon 6 confirmado 19 de maio de 2026 lançamento</h3>
+<p>👉 Forza Horizon 6 lança em 19 de maio de 2026, no Japão como cenário principal, com foco em mundo aberto e mais de 550 carros.</p>
+</div>
+</div>
+
+<div class="news-card">
+<div class="badge live">AO VIVO</div>
+<img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg">
+<div class="news-content">
+<div class="news-date">22 Abril 2026</div>
+<h3>🔥 Atualizações fortes no CS2</h3>
+<p>O CS2 recebeu uma grande atualização em 2026, com melhorias no sistema de animações chamado AnimGraph 2, deixando movimentos mais suaves e corrigindo bugs de mira, pulo e troca de armas.</p>
+</div>
+</div>
+
+<div class="news-card">
+<div class="badge live">AO VIVO</div>
+<img src="https://i.pinimg.com/1200x/86/f9/13/86f913d80d025e85adc1ab0443e81889.jpg">
+<div class="news-content">
+<div class="news-date">21Abril 2026</div>
+<h3>⚡ Valorant em novo meta</h3>
+<p>Atualização muda completamente o estilo de jogo competitivo.</p>
+</div>
+</div>
+
+<div class="news-card">
+<img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg">
+<div class="news-content">
+<div class="news-date">20 Abril 2026</div>
+<h3>🎮 LoL bate recorde</h3>
+<p>League of Legends ultrapassa milhões de jogadores simultâneos.</p>
+</div>
+</div>
+
+<div class="news-card">
+<img src="https://i.pinimg.com/736x/0b/be/7b/0bbe7b0b3a1f92e1a748e187780a90cd.jpg">
+<div class="news-content">
+<div class="news-date">20 Abril 2026</div>
+<h3>🌍 Fortnite explode</h3>
+<p>Eventos ao vivo continuam dominando o cenário mundial de games.</p>
+</div>
+</div>
+
+</section>
+
+<div id="toast"></div>
+
+<footer class="footer">
+  <p>
+    © 2026 <strong>MestrePlay</strong> - Todos os direitos reservados  
+    <span class="footer-18">18+ Apenas maiores de idade</span>
+  </p>
+
+  <p class="aviso-footer">
+    Casas de apostas envolvem risco de perda de dinheiro.
+  </p>
+</footer>
+
+</body>
+</html>

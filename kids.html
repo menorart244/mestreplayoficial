@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kids - MestrePlay</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- 🔒 PROTEÇÃO DE LOGIN -->
+<script>
+if (!localStorage.getItem("logado")) {
+  window.location.href = "login.html";
+}
+
+/* 🚪 LOGOUT */
+function logout() {
+  localStorage.removeItem("logado");
+  window.location.href = "login.html";
+}
+</script>
+
+<style>
+.news-container {
+  padding: 30px;
+}
+
+/* GRID */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.news-card {
+  display: block;
+  background: #16161d;
+  padding: 15px;
+  border-radius: 15px;
+  border: 1px solid #222;
+  transition: 0.3s;
+  cursor: pointer;
+  text-decoration: none;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* GLOW AZUL */
+.news-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 0 20px #00eaff, 0 0 40px #00eaff33;
+}
+
+/* IMAGEM */
+.news-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: 0.4s;
+}
+
+/* ZOOM */
+.news-card:hover img {
+  transform: scale(1.05);
+}
+
+/* TEXTO */
+.news-content h3 {
+  margin-bottom: 5px;
+  transition: 0.3s;
+}
+
+.news-card:hover h3 {
+  color: #00eaff;
+}
+
+.news-content p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+/* BORDA NEON */
+.news-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  padding: 1px;
+  background: linear-gradient(45deg, transparent, #00eaff, transparent);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.news-card:hover::before {
+  opacity: 1;
+}
+
+/* RESPONSIVO */
+@media(max-width: 700px) {
+  .news-card img {
+    height: 180px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>
+<a href="index.html"
+   style="color:white; text-decoration:none; font-size:24px; transition:0.3s;"
+   onmouseover="this.style.textShadow='0 0 10px #00eaff, 0 0 20px #00eaff, 0 0 30px #00eaff'; this.style.transform='scale(1.05)';"
+   onmouseout="this.style.textShadow='none'; this.style.transform='scale(1)';">
+   MestrePlay
+</a>
+</h1>
+
+<nav>
+  <a href="index.html">Início</a>
+  <a href="play.html">Games</a>
+  <a href="news.html">Notícias</a>
+  <a href="futebol.html">Futebol</a>
+  <a href="kids.html" class="ativo">Kids</a>
+
+  <a href="#" onclick="logout()">Sair</a>
+</nav>
+</header>
+
+<section class="news-container">
+
+<div class="cards-grid">
+
+<a href="https://www.youtube.com/@CoComelon" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/yiljI_XQcX8X0p_E2S0APGrUs7tHBMukf5_3dhVzhbH-z5uhzpt88tUopQa7ngVwO1nGAAnr6A=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+    <h3>CoComelon</h3>
+    <p>Conteúdo infantil educativo com músicas e aprendizado.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/@pocoyobrasil" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/tO1KJy_Dwj_DiPk857YzRS1Vyynl2PS4AfRe2igQ9C2ZFC4q1QcBtnWJyjPaq2GAELSwHETP=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+    <h3>Pocoyo 🇧🇷 Português Brasil - Canal Oficial</h3>
+  <p>Desenhos animados educativos e divertidos que ensinam de forma leve através de histórias e músicas para crianças.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/channel/UCBAb_DK4GYZqZR9MFA7y2Xg" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/8x1w-A0ritsPGhO7WfMAyA4OIDAGUpmD3fMS_XVQyYtTnWXwHnAQQTafE0S76Bl65HBo6SNj=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Galinha Pintadinha</h3>
+<p>Músicas e animações educativas que ensinam cores, números e valores de forma divertida para crianças.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/@PatatiPatata" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/o5afJU4Yg-MjBHV21hnbsdFYcE8A3ymUL8xHDfJJ5PWLNj0Cu1S7Drw-N-ji4B78V0ouLoFjag=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Patati Patatá</h3>
+<p>Músicas, shows e conteúdos infantis educativos que divertem e ensinam crianças com personagens carismáticos.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/@MundoBita" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/Q56wVpgRB3ozsuU-X3lRy6aX_94QmaW1kBDbHWIhi3kAltSwPfM1P8k5XSSwu34yQEtO5udExMU=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Mundo Bita</h3>
+<p>Músicas e animações educativas que ensinam valores, cores, números e o mundo de forma divertida para crianças.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/@Mashaurso" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/sTMbEqNSkXQcAgfLguKrKRl4SquocJ_EQQ_YVGQ4yPdwFbeu1NfVXpmWrM5-0DytS_p2RDgC3pU=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Masha e o Urso</h3>
+<p>Desenhos animados com histórias divertidas e educativas que mostram amizade, aprendizado e situações do dia a dia de forma leve para crianças.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/@Pinkfong" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/HmRKCZ8IQxKJd39MJEVi34_zBOaQMTZVrDTgXLJ-hmT1ue0nKOHqkZLhZaGwaqjKS85uNR7glQ=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Baby Shark - Pinkfong Kids’ Songs & Stories</h3>
+<p>Músicas e histórias animadas que ensinam de forma divertida números, letras e hábitos do dia a dia para crianças.</p>
+  </div>
+</a>
+<a href="https://www.youtube.com/@disneykids" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/Qbi8o0IRFgKn0oIX_tPBqkeYyWCi293sfpIhd0OtP0xdC-LsCOXUStLWo1EPX__JfTve3or1BQ=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+<h3>Disney Kids</h3>
+<p>Desenhos, músicas e histórias animadas que unem diversão e aprendizado, com personagens clássicos e conteúdos educativos para crianças.</p>
+  </div>
+</a>
+
+<a href="https://www.youtube.com/@turmadamonica" target="_blank" class="news-card">
+  <img src="https://yt3.googleusercontent.com/PYn2v6l25pYcYz_v6m1doJxi6h0I-vjoAu1qt7BF_EtjwE1qr-n5ewZ4f7TA3WxVgRzfxW2imA=s160-c-k-c0x00ffffff-no-rj">
+  <div class="news-content">
+    <h3>Turma da Mônica</h3>
+    <p>Conteúdo educativo divertido para o público infantil.</p>
+  </div>
+</a>
+
+
+
+</div>
+
+</section>
+
+<div id="toast"></div>
+
+<footer class="footer">
+  <p>
+    © 2026 <strong>MestrePlay</strong> - Todos os direitos reservados  
+  </p>
+</footer>
+
+</body>
+</html>

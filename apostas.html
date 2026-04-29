@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apostas - MestrePlay</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+#popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 9999;
+}
+
+.popup-box {
+  background: #111;
+  padding: 20px;
+  border-radius: 10px;
+  width: 300px;
+  color: #fff;
+  position: absolute;
+  cursor: grab;
+  user-select: none;
+}
+
+.close-btn {
+  background: red;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.bet-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  background: #00ff88;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.bet-btn:hover {
+  background: #00cc6a;
+}
+
+/* 🎉 RESULTADO */
+#resultadoOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  font-size: 40px;
+  font-weight: bold;
+  color: white;
+}
+
+.ganhou {
+  background: rgba(0,255,100,0.2);
+  animation: glowWin 0.6s infinite alternate;
+}
+
+.perdeu {
+  background: rgba(255,0,0,0.2);
+  animation: shake 0.4s;
+}
+
+@keyframes glowWin {
+  from { text-shadow: 0 0 10px #00ff88; }
+  to { text-shadow: 0 0 30px #00ff88, 0 0 60px #00ff88; }
+}
+
+@keyframes shake {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(5px,-5px); }
+  50% { transform: translate(-5px,5px); }
+  75% { transform: translate(5px,5px); }
+  100% { transform: translate(0,0); }
+}
+</style>
+
+<script>
+
+if (!localStorage.getItem("logado")) {
+  window.location.href = "login.html";
+}
+
+let saldo = Number(localStorage.getItem("saldo"));
+
+if (!saldo || isNaN(saldo)) {
+  saldo = 50000;
+  localStorage.setItem("saldo", saldo);
+}
+
+let bilhete = [];
+let popupX = 100;
+let popupY = 100;
+
+function logout() {
+  localStorage.removeItem("logado");
+  window.location.href = "login.html";
+}
+
+function atualizarSaldo() {
+  const el = document.getElementById("saldo");
+  if (el) el.innerText = "Saldo: R$ " + Number(saldo).toFixed(2);
+}
+
+function adicionar(time, odd) {
+  bilhete.push({ time, odd: Number(odd) });
+  abrirPopup();
+}
+
+function remover(index) {
+  bilhete.splice(index, 1);
+  abrirPopup();
+}
+
+function abrirPopup() {
+
+  let popup = document.getElementById("popup");
+  let box = document.getElementById("popupBox");
+  let content = document.getElementById("popupContent");
+
+  let valorInput = document.getElementById("valorInput");
+  let valor = valorInput ? Number(valorInput.value) : 0;
+
+  let oddTotal = bilhete.reduce((acc, b) => acc * b.odd, 1);
+  let ganho = valor * oddTotal;
+
+  content.innerHTML = "";
+
+  bilhete.forEach((b, i) => {
+    content.innerHTML += `
+      <div>
+        ${b.time} (x${b.odd})
+        <span style="color:red;cursor:pointer;margin-left:10px;" onclick="remover(${i})">❌</span>
+      </div>
+    `;
+  });
+
+  content.innerHTML += `
+    <hr>
+
+    💰 Valor da aposta:<br>
+    <input type="number" id="valorInput" value="${valor}"
+    style="width:100%;padding:5px;margin-top:5px;">
+
+    <br><br>
+
+    📊 Odd Total: x${oddTotal.toFixed(2)}<br>
+    💸 Ganho: R$ ${ganho.toFixed(2)}
+
+    <button class="bet-btn" onclick="apostarMultiplo()">APOSTAR AGORA</button>
+  `;
+
+  popup.style.display = "flex";
+
+  box.style.left = popupX + "px";
+  box.style.top = popupY + "px";
+}
+
+function fecharPopup() {
+  document.getElementById("popup").style.display = "none";
+}
+
+/* 🔥 EFEITO */
+function mostrarResultado(texto, tipo) {
+  const overlay = document.getElementById("resultadoOverlay");
+
+  overlay.innerText = texto;
+  overlay.className = "";
+  overlay.classList.add(tipo);
+  overlay.style.display = "flex";
+
+  setTimeout(() => {
+    overlay.style.display = "none";
+  }, 2000);
+}
+
+/* 🎯 APOSTA */
+function apostarMultiplo() {
+
+  let valor = Number(document.getElementById("valorInput")?.value);
+
+  if (!valor || valor <= 0) {
+    alert("Valor inválido");
+    return;
+  }
+
+  if (saldo < valor) {
+    alert("Saldo insuficiente");
+    return;
+  }
+
+  if (bilhete.length === 0) {
+    alert("Adicione apostas ao bilhete");
+    return;
+  }
+
+  saldo -= valor;
+
+  let oddTotal = bilhete.reduce((acc, b) => acc * b.odd, 1);
+
+  if (Math.random() < 0.5) {
+    let ganho = valor * oddTotal;
+    saldo += ganho;
+
+    mostrarResultado("💚 GANHOU R$ " + ganho.toFixed(2), "ganhou");
+
+  } else {
+    mostrarResultado("❌ PERDEU", "perdeu");
+  }
+
+  bilhete = [];
+
+  localStorage.setItem("saldo", saldo);
+
+  atualizarSaldo();
+}
+
+/* 💾 SALVAR ODDS */
+function salvarOdds() {
+  const odds = document.querySelectorAll(".odd");
+  let lista = [];
+
+  odds.forEach(el => {
+    lista.push(el.innerText);
+  });
+
+  localStorage.setItem("oddsSalvas", JSON.stringify(lista));
+}
+
+/* 📥 CARREGAR ODDS */
+function carregarOdds() {
+  const odds = document.querySelectorAll(".odd");
+  const salvas = JSON.parse(localStorage.getItem("oddsSalvas"));
+
+  if (salvas && salvas.length === odds.length) {
+    odds.forEach((el, i) => {
+      el.innerText = salvas[i];
+    });
+  }
+}
+
+/* 🔄 ATUALIZAR ODDS */
+function atualizarOddsAutomatico() {
+  const odds = document.querySelectorAll(".odd");
+
+  odds.forEach(el => {
+    let atual = parseFloat(el.innerText);
+    let variacao = (Math.random() * 0.4 - 0.2);
+    let novo = atual + variacao;
+
+    if (novo < 1.20) novo = 1.20;
+    if (novo > 3.50) novo = 3.50;
+
+    el.innerText = novo.toFixed(2);
+  });
+
+  salvarOdds();
+}
+
+setInterval(atualizarOddsAutomatico, 15000);
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  carregarOdds();
+
+  const box = document.getElementById("popupBox");
+  if (!box) return;
+
+  let isDragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  box.addEventListener("mousedown", (e) => {
+    isDragging = true;
+    offsetX = e.clientX - box.offsetLeft;
+    offsetY = e.clientY - box.offsetTop;
+  });
+
+  document.addEventListener("mousemove", (e) => {
+    if (isDragging) {
+      popupX = e.clientX - offsetX;
+      popupY = e.clientY - offsetY;
+
+      box.style.left = popupX + "px";
+      box.style.top = popupY + "px";
+    }
+  });
+
+  document.addEventListener("mouseup", () => {
+    isDragging = false;
+  });
+});
+
+window.onload = function () {
+  atualizarSaldo();
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+  <h1><a href="index.html" class="logo">MestrePlay</a></h1>
+
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="jogos.html">Jogos</a>
+    <a href="apostas.html" class="ativo">Aposta</a>
+    <a href="noticias.html">Notícias</a>
+    <a href="minigames.html">Mini Games</a>
+
+    <a href="youtube.html">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" style="height:16px;">
+    </a>
+
+    <a href="#" onclick="logout()">Sair</a>
+  </nav>
+</header>
+
+<section class="banner">
+  <h2>💰 Apostas em Games</h2>
+  <p id="saldo">Saldo: R$ 20000</p>
+</section>
+
+<section class="container">
+
+<h2>📊 Partidas Disponíveis</h2>
+
+<table>
+<tr>
+<th>Jogo</th>
+<th>Time A</th>
+<th>Time B</th>
+<th>Odd A</th>
+<th>Odd B</th>
+</tr>
+
+<tr>
+<td>Free Fire</td>
+<td>LOUD</td>
+<td>FLUXO</td>
+<td class="odd" onclick="adicionar('LOUD', this.innerText)">1.68</td>
+<td class="odd" onclick="adicionar('FLUXO', this.innerText)">2.90</td>
+</tr>
+
+<tr>
+<td>CS2</td>
+<td>FURIA</td>
+<td>NAVI</td>
+<td class="odd" onclick="adicionar('FURIA', this.innerText)">2.80</td>
+<td class="odd" onclick="adicionar('NAVI', this.innerText)">3.70</td>
+</tr>
+
+<tr>
+<td>Valorant</td>
+<td>LOUD</td>
+<td>SEN</td>
+<td class="odd" onclick="adicionar('LOUD', this.innerText)">1.65</td>
+<td class="odd" onclick="adicionar('SEN', this.innerText)">2.40</td>
+</tr>
+
+<tr>
+<td>Pubg</td>
+<td>Alpha7 Esports</td>
+<td>INFLUENCE RAGE</td>
+<td class="odd" onclick="adicionar('LOUD', this.innerText)">1.65</td>
+<td class="odd" onclick="adicionar('SEN', this.innerText)">2.40</td>
+</tr>
+
+<tr>
+<td>League of Legends</td>
+<td>INTZ</td>
+<td>KaBuM!</td>
+<td class="odd" onclick="adicionar('LOUD', this.innerText)">4.96</td>
+<td class="odd" onclick="adicionar('SEN', this.innerText)">2.40</td>
+</tr>
+
+<tr>
+<td>Fortnite</td>
+<td>Bugha</td>
+<td>Clix</td>
+<td class="odd" onclick="adicionar('LOUD', this.innerText)">3.75</td>
+<td class="odd" onclick="adicionar('SEN', this.innerText)">2.40</td>
+</tr>
+
+<tr>
+<td>Apex Legends</td>
+<td>TSM</td>
+<td>NRG</td>
+<td class="odd" onclick="adicionar('LOUD', this.innerText)">6.23</td>
+<td class="odd" onclick="adicionar('SEN', this.innerText)">2.30</td>
+</tr>
+<tr>
+<td>Call of Duty: Warzone</td>
+<td>Aydan</td>
+<td>Biffle</td>
+<td class="odd" onclick="adicionar('LOUD', this.innerText)">1.22</td>
+<td class="odd" onclick="adicionar('SEN', this.innerText)">3.86</td>
+</tr>
+
+
+
+</table>
+
+<button onclick="abrirPopup()">Abrir Bilhete</button>
+
+</section>
+
+<div id="popup">
+  <div class="popup-box" id="popupBox">
+    <h3>🧾 Seu Bilhete</h3>
+    <div id="popupContent"></div>
+    <button class="close-btn" onclick="fecharPopup()">Fechar</button>
+  </div>
+</div>
+
+<div id="resultadoOverlay"></div>
+
+<div id="toast"></div>
+
+<footer class="footer">
+  <p>
+    © 2026 <strong>MestrePlay</strong> - Todos os direitos reservados  
+    <span class="footer-18">18+ Apenas maiores de idade</span>
+  </p>
+
+  <p class="aviso-footer">
+    Casas de apostas envolvem risco de perda de dinheiro.
+  </p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hub de YouTubers - MestrePlay</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- 🔒 SEGURANÇA DE LOGIN -->
+<script>
+if (!localStorage.getItem("logado")) {
+  window.location.href = "login.html";
+}
+
+/* 🚪 LOGOUT */
+function logout() {
+  localStorage.removeItem("logado");
+  window.location.href = "login.html";
+}
+</script>
+
+<style>
+.news-container {
+  padding: 30px;
+}
+
+/* CARD ESTILO NOTÍCIAS */
+.news-card {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: #16161d;
+  margin-bottom: 20px;
+  padding: 15px;
+  border-radius: 15px;
+  border: 1px solid #222;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px #00ff88;
+}
+
+.news-card img {
+  width: 180px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: 0.4s;
+  cursor: pointer;
+}
+
+.news-card:hover img {
+  transform: scale(1.1);
+}
+
+.news-content h3 {
+  margin-bottom: 5px;
+}
+
+.news-content p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+.news-date {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 5px;
+}
+
+/* DROPDOWN MENU */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #111;
+  min-width: 160px;
+  box-shadow: 0 0 10px #000;
+  z-index: 1;
+  border: 1px solid #222;
+}
+
+.dropdown-content a {
+  color: #ccc;
+  padding: 10px;
+  text-decoration: none;
+  display: block;
+  transition: 0.3s;
+}
+
+.dropdown-content a:hover {
+  background: #00ff88;
+  color: #000;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+@media(max-width:700px){
+  .news-card{flex-direction:column;align-items:flex-start;}
+  .news-card img{width:100%;height:180px;}
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h1><a href="index.html" class="logo">MestrePlay</a></h1>
+
+  <nav>
+  <a href="index.html">Início</a>
+  <a href="jogos.html">Jogos</a>
+  <a href="apostas.html">Apostas</a>
+  <a href="noticias.html">Notícias</a>
+
+  <div class="dropdown">
+    <a href="youtube.html" class="ativo" style="display:flex; align-items:center; gap:6px; text-decoration:none; height:100%;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg"
+           style="height:16px; display:block;">
+    </a>
+
+    <div class="dropdown-content">
+      <a href="play.html">Games</a>
+      <a href="news.html">Notícias</a>
+      <a href="futebol.html">Fute</a>
+      <a href="kids.html">Kids</a>
+    </div>
+  </div>
+
+  <!-- 🚪 BOTÃO SAIR -->
+  <a href="#" onclick="logout()">Sair</a>
+
+</nav>
+</header>
+
+<section class="banner">
+<h2>📺 Central de Canais</h2>
+<p>Explore conteúdos populares por categoria</p>
+</section>
+
+<section class="news-container">
+
+<section id="games">
+<div class="news-card">
+<a href="https://www.youtube.com/@Alanzoka" target="_blank">
+<img src="https://yt3.googleusercontent.com/AamnL9U7pxpc4R-fPX6XPuz-3J0IGzXoxJsTNYIuNvN1K0_cd-peP2g_xk4oWnmhdVaYxXl0=s160-c-k-c0x00ffffff-no-rj">
+</a>
+<div class="news-content">
+<h3>🎮 Alanzoka</h3>
+<p>Um dos maiores gamers do Brasil.</p>
+</div>
+</div>
+</section>
+
+<section id="noticias">
+<div class="news-card">
+<a href="https://www.youtube.com/@CNNBrasil" target="_blank">
+<img src="https://yt3.googleusercontent.com/TUNo33rJfSv06L2UyQWsOPUMJglHptsHR2mFZOshcXL45xRJ1YgpRZWpb76IChbSBwyG1TBUvA=s160-c-k-c0x00ffffff-no-rj">
+</a>
+<div class="news-content">
+<h3>📰 CNN Brasil</h3>
+<p>Notícias em tempo real.</p>
+</div>
+</div>
+</section>
+
+
+<section id="futebol">
+<div class="news-card">
+<a href="https://www.youtube.com/@CazeTV" target="_blank">
+<img src="https://yt3.googleusercontent.com/6ZtRoT9LpJKkC9lne_BySbrnGfomGIf-_rfNsU5fHft8nYx8gCJiY9W2TH55Kc28K0VJovkAiw=s160-c-k-c0x00ffffff-no-rj">
+</a>
+<div class="news-content">
+<h3>⚽ CazéTV</h3>
+<p>Futebol e transmissões ao vivo.</p>
+</div>
+</div>
+</section>
+
+<section id="kids">
+<div class="news-card">
+<a href="https://www.youtube.com/@CoComelon" target="_blank">
+<img src="https://yt3.googleusercontent.com/yiljI_XQcX8X0p_E2S0APGrUs7tHBMukf5_3dhVzhbH-z5uhzpt88tUopQa7ngVwO1nGAAnr6A=s160-c-k-c0x00ffffff-no-rj">
+</a>
+<div class="news-content">
+<h3>👶 Cocomelon</h3>
+<p>Conteúdo infantil educativo.</p>
+</div>
+</div>
+</section>
+
+</section>
+
+<div id="toast"></div>
+
+<footer class="footer">
+  <p>
+    © 2026 <strong>MestrePlay</strong> - Todos os direitos reservados  
+    <span class="footer-18">18+ Apenas maiores de idade</span>
+  </p>
+
+  <p class="aviso-footer">
+    Casas de apostas envolvem risco de perda de dinheiro.
+  </p>
+</footer>
+
+</body>
+</html>
